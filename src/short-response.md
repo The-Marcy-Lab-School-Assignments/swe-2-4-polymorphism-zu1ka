@@ -51,7 +51,7 @@ Explain how this code demonstrates **polymorphism**. Why can we call `getArea()`
 
 ## Response 1
 
----
+--- This code shows polymorphism because every shape, no matter if it’s a circle or a square can respond to the same method call, getArea(), in its own way. Each class defines its own version of getArea(), so when the program loops through the list of shapes, it doesn’t need to check what kind of shape each one is. It just calls getArea(), and the correct calculation happens automatically based on the actual object. This is the whole point of polymorphism: different objects can share the same method name but provide different behaviors, which lets the code stay simple and flexible.
 
 ## Prompt 2
 
@@ -62,27 +62,27 @@ class Media {
   constructor(title) {
     this.title = title;
   }
-  play() { 
-    return `Playing media: ${this.title}`; 
+  play() {
+    return `Playing media: ${this.title}`;
   }
 }
 
-class Song {
+class Song extends Media {
   constructor(title, artist) {
-    this.title = title;
+    super(title);
     this.artist = artist;
   }
-  playSong() {
+  play() {
     return `♪ Playing "${this.title}" by ${this.artist}`;
   }
 }
 
-class Podcast {
+class Podcast extends Media {
   constructor(title, host) {
-    this.title = title;
+    super(title);
     this.host = host;
   }
-  playPodcast() {
+  play() {
     return `🎙️ Playing podcast "${this.title}" hosted by ${this.host}`;
   }
 }
@@ -94,13 +94,7 @@ const playlist = [
 ];
 
 playlist.forEach(item => {
-  if (item instanceof Song) {
-    console.log(item.playSong());
-  } else if (item instanceof Podcast) {
-    console.log(item.playPodcast());
-  } else {
-    console.log(item.play());
-  }
+  console.log(item.play());
 });
 ```
 
@@ -111,3 +105,7 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+
+
+To improve the original code, I rewrote Song and Podcast so they both extend the Media class and share the same play() method name, which lets every media type be handled the same way. Because each class now has its own version of play(), the playlist loop no longer needs instanceof checks or separate method names; it can just call item.play() on everything, and each item knows how to play itself. This also makes the code easier to expand later, because adding something like a Video class wouldn’t require changing the loop at all; just create the class and define its play() method.
+
